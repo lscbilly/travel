@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1c2c">
+<title>Hokkaido family trip log · 23–30 March 2027 · HX690/HX691 · Tomamu + Asahikawa</title>
+<style>
+  :root {
+    --bg: #0b1c2c;
+    --bg2: #12263a;
+    --card: #163049;
+    --card-border: rgba(186, 214, 240, 0.14);
+    --text: #e8f1f8;
+    --muted: #9bb0c4;
+    --accent: #7ec9a8;
+    --accent2: #c9ebe0;
+    --snow: #f4f8fb;
+    --good: #6bcf8e;
+    --warn: #e8b86d;
+    --bad: #e07a7a;
+    --chip: #1e3d58;
+    --radius: 14px;
+    --shadow: 0 8px 28px rgba(0,0,0,.28);
+    --font: "Segoe UI", "PingFang HK", "Noto Sans TC", "Hiragino Sans", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #1a4a45 0%, transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, #243f5a 0%, transparent 50%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  a { color: var(--accent2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: #fff; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 1.25rem 1rem 3.5rem; }
+  header.hero {
+    padding: 1.75rem 1.25rem 1.5rem;
+    border-radius: calc(var(--radius) + 4px);
+    background:
+      linear-gradient(145deg, rgba(126,201,168,.18), transparent 45%),
+      linear-gradient(180deg, #1a3550, #102536);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.25rem;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: .55rem;
+  }
+  h1 {
+    font-size: clamp(1.55rem, 4.5vw, 2rem);
+    line-height: 1.25;
+    margin: 0 0 .6rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  .sub { color: var(--muted); margin: 0 0 1rem; font-size: .95rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .chip {
+    background: var(--chip);
+    border: 1px solid var(--card-border);
+    color: var(--snow);
+    padding: .28rem .65rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 600;
+  }
+  nav.toc {
+    display: flex; flex-wrap: wrap; gap: .4rem;
+    margin: 1rem 0 1.5rem;
+    position: sticky; top: 0; z-index: 5;
+    padding: .55rem 0;
+    background: linear-gradient(180deg, rgba(11,28,44,.96), rgba(11,28,44,.88));
+    backdrop-filter: blur(8px);
+  }
+  nav.toc a {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    color: var(--accent2);
+    text-decoration: none;
+    padding: .4rem .7rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+  }
+  nav.toc a:hover { background: #1d4563; color: #fff; }
+  section { margin-bottom: 1.75rem; scroll-margin-top: 5.5rem; }
+  @media (max-width: 559px) {
+    section { scroll-margin-top: 8.25rem; }
+  }
+  h2 {
+    font-size: 1.2rem;
+    margin: 0 0 .85rem;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid var(--card-border);
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 1rem;
+    margin: 1.1rem 0 .55rem;
+    color: var(--accent2);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 1rem 1.05rem;
+    margin-bottom: .75rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,.12);
+  }
+  .day-head {
+    display: flex; align-items: baseline; gap: .55rem; flex-wrap: wrap;
+    margin-bottom: .35rem;
+  }
+  .day-num {
+    font-weight: 800;
+    color: var(--accent);
+    font-size: .85rem;
+    letter-spacing: .04em;
+  }
+  .day-title { font-weight: 700; font-size: 1.05rem; margin: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: .88rem; }
+  ul.clean { margin: .4rem 0 0; padding-left: 1.15rem; }
+  ul.clean li { margin: .25rem 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0 .5rem; }
+  .tag {
+    font-size: .72rem; font-weight: 650;
+    background: var(--chip); color: var(--snow);
+    padding: .18rem .45rem; border-radius: 6px;
+  }
+  .tag.warn { background: rgba(232,184,109,.18); color: var(--warn); }
+  .tag.good { background: rgba(107,207,142,.15); color: var(--good); }
+  .tag.bad { background: rgba(224,122,122,.15); color: var(--bad); }
+  .tips li { margin-bottom: .45rem; }
+  footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--card-border);
+    color: var(--muted);
+    font-size: .8rem;
+  }
+  .callout {
+    border-left: 3px solid var(--warn);
+    background: rgba(232,184,109,.08);
+    padding: .7rem .9rem;
+    border-radius: 0 10px 10px 0;
+    font-size: .9rem;
+    margin: .75rem 0;
+  }
+  .callout.bad { border-left-color: var(--bad); background: rgba(224,122,122,.08); }
+  .callout.good { border-left-color: var(--good); background: rgba(107,207,142,.08); }
+  .checklist { list-style: none; margin: .35rem 0 0; padding: 0; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: .65rem;
+    margin: 0; padding: .65rem 0;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist input[type="checkbox"] {
+    margin-top: .2rem; width: 1.1rem; height: 1.1rem; flex-shrink: 0;
+    accent-color: var(--good);
+  }
+  .checklist label { flex: 1; cursor: pointer; line-height: 1.45; }
+  .checklist label .when {
+    display: block; font-size: .78rem; color: var(--muted); margin-top: .2rem;
+  }
+  .checklist li.done label { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .checklist li.done label .when { text-decoration: none; color: var(--muted); opacity: .85; }
+  .check-meta { font-size: .82rem; color: var(--muted); margin: 0 0 .5rem; }
+  .check-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  .check-actions button {
+    font: inherit; font-size: .82rem; font-weight: 650;
+    padding: .35rem .7rem; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--card-border); background: var(--bg2); color: var(--snow);
+  }
+  .check-actions button:hover { border-color: var(--accent); }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; }
+  .opt-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .65rem;
+    margin: .55rem 0;
+  }
+  @media (min-width: 560px) {
+    .opt-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+    .opt-grid.two { grid-template-columns: 1fr 1fr; }
+  }
+  .opt {
+    background: var(--bg2);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: .75rem .8rem;
+  }
+  .opt h4 { margin: 0 0 .35rem; font-size: .95rem; color: var(--accent2); }
+  .opt p { margin: 0; font-size: .84rem; color: var(--muted); }
+  .log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+  }
+  .log-table th, .log-table td {
+    text-align: left;
+    padding: .55rem .4rem;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  .log-table th { color: var(--muted); font-weight: 650; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+  .log-table tr:last-child td { border-bottom: 0; }
+  .status-booked { color: var(--good); font-weight: 700; }
+  .status-open { color: var(--warn); font-weight: 700; }
+  .nr { color: var(--muted); font-style: italic; }
+  @media (max-width: 559px) {
+    .log-table, .log-table thead, .log-table tbody, .log-table th, .log-table td, .log-table tr { display: block; }
+    .log-table thead { display: none; }
+    .log-table tr { padding: .55rem 0; border-bottom: 1px solid var(--card-border); }
+    .log-table tr:last-child { border-bottom: 0; }
+    .log-table td { border-bottom: 0; padding: .15rem 0; }
+    .log-table td::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 650;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-top: .25rem;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Family trip log · bookings in progress</div>
+  <h1>Hokkaido family · Tomamu + Asahikawa</h1>
+  <p class="sub">Tuesday 23 March 2027 to Tuesday 30 March 2027. Planning party: <strong>2 adults and 2 children aged 4 and 6</strong>. Flights and Tomamu The Tower (トマム ザ・タワー) are booked. The chosen car plan is pickup at Tomamu on 26 March and return at New Chitose on 30 March, still not booked. Airport transfer, Asahikawa hotel, and lift tickets are still open. This page is a shareable log, not a booking voucher.</p>
+  <div class="meta">
+    <span class="chip">23–30 Mar 2027</span>
+    <span class="chip">2 adults + 2 children (4 and 6)</span>
+    <span class="chip">HX690 / HX691 · booked</span>
+    <span class="chip">The Tower · 3 nights booked</span>
+    <span class="chip">Asahikawa hotel · not booked</span>
+    <span class="chip">Rental car · plan chosen, not booked</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#overview">Overview</a>
+  <a href="#booked">Booked</a>
+  <a href="#planned">Planned</a>
+  <a href="#days">Day by day</a>
+  <a href="#transport">Transport</a>
+  <a href="#stay">Stay</a>
+  <a href="#checklist">Booking log</a>
+  <a href="#notes">Notes</a>
+</nav>
+
+<section id="overview">
+  <h2>Overview</h2>
+  <div class="card">
+    <p style="margin-top:0"><strong>Shape of the trip:</strong> fly Hong Kong ↔ New Chitose (CTS), stay at the resort first, then move to Asahikawa. Recommended order is Tomamu 23–26 March, then Asahikawa 26–30 March, because 23–26 was cheaper and the car works better after the resort.</p>
+    <ul class="clean small">
+      <li><strong>Dates:</strong> depart Tuesday 23 March 2027 · return Tuesday 30 March 2027.</li>
+      <li><strong>Party used for planning:</strong> 2 adults and 2 children aged 4 and 6. Whether anyone else is joining is not recorded.</li>
+      <li><strong>Booked so far:</strong> Hong Kong Airlines HX690 / HX691 for 23–30 March (HKG 08:30 → CTS 14:20; CTS 15:25 → HKG 20:10), and Tomamu The Tower for 3 nights (check-in 23 March, check-out 26 March).</li>
+      <li><strong>Still open:</strong> airport–Tomamu transfer on 23 March, rental car booking, Asahikawa hotel for 26–30 March, and lift tickets or a lift-pass plan if not included. Chosen car plan: Toyota Rent a Car Tomamu pickup on Friday 26 March, return at New Chitose Airport on Tuesday 30 March. One-way airport return still to confirm with Toyota Tomamu (0167-58-1001).</li>
+    </ul>
+    <div class="callout good">
+      <strong>BOOKED:</strong> HX690 / HX691 and The Tower. Flight times, terminals, aircraft, and fare type are recorded from the booked itinerary. Booking reference, prices paid, passenger names, Tower room type, plan, and price paid were not provided, so they are shown as not recorded yet.
+    </div>
+    <div class="callout">
+      <strong>PLANNED / NOT BOOKED:</strong> everything after landing on 23 March except the Tower stay itself. The rental-car route is chosen, but the car is not booked.
+    </div>
+  </div>
+
+  <h3>Bases</h3>
+  <div class="opt-grid two">
+    <div class="opt">
+      <h4>Tomamu The Tower · 3 nights · BOOKED</h4>
+      <p>Check-in Tuesday 23 March, check-out Friday 26 March 2027. Check-in from 15:00, check-out 11:00. Ski lessons and snow play on 24–25 March. No car needed at the resort.</p>
+    </div>
+    <div class="opt">
+      <h4>Asahikawa · 26–30 March · NOT BOOKED</h4>
+      <p>Recommended after the resort. Hotel not booked. One day for Asahiyama Zoo (旭山動物園). Chosen car plan: return the rental at New Chitose on 30 March, still to confirm with Toyota Tomamu.</p>
+    </div>
+  </div>
+</section>
+
+<section id="booked">
+  <h2>BOOKED</h2>
+  <p class="muted small" style="margin-top:-.35rem">Only items confirmed as booked are listed here. Missing ticket details stay blank on purpose.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Flights · Hong Kong Airlines · HX690 / HX691 · 23–30 March 2027</h3>
+    <div class="tags">
+      <span class="tag good">BOOKED</span>
+      <span class="tag good">Confirmed from itinerary</span>
+      <span class="tag">Economy Class · Value</span>
+      <span class="tag">Nonstop</span>
+    </div>
+    <ul class="clean small">
+      <li><strong>Status:</strong> booked. Details below are confirmed from the booked itinerary.</li>
+      <li><strong>Outbound · HX690:</strong> Tuesday 23 March 2027 · operated by Hong Kong Airlines · Economy Class, Value · Hong Kong <strong>HKG 08:30</strong>, Hong Kong International Airport Terminal 2 → Sapporo <strong>CTS 14:20</strong>, New Chitose Airport · nonstop · 4h50m · aircraft A330-300 (33G).</li>
+      <li><strong>Return · HX691:</strong> Tuesday 30 March 2027 · operated by Hong Kong Airlines · Economy Class, Value · Sapporo <strong>CTS 15:25</strong>, New Chitose Airport → Hong Kong <strong>HKG 20:10</strong>, Hong Kong International Airport Terminal 1 · nonstop · 5h45m · aircraft A320-200 (32S).</li>
+      <li><strong>Passenger names:</strong> <span class="nr">not recorded yet</span>.</li>
+      <li><strong>Confirmation / booking reference:</strong> <span class="nr">not recorded yet</span>.</li>
+      <li><strong>Price paid:</strong> <span class="nr">not recorded yet</span>.</li>
+    </ul>
+    <div class="callout good" style="margin-bottom:0">
+      New Chitose times are booked: land CTS <strong>14:20</strong> on 23 March, depart CTS <strong>15:25</strong> on 30 March. Use these times when booking the 23 March transfer and the 30 March car return.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Hotel · Tomamu The Tower (Hoshino Resorts) · トマム ザ・タワー</h3>
+    <div class="tags">
+      <span class="tag good">BOOKED</span>
+      <span class="tag">3 nights</span>
+      <span class="tag">23–26 March 2027</span>
+    </div>
+    <ul class="clean small">
+      <li><strong>Status:</strong> booked for 3 nights.</li>
+      <li><strong>Check-in:</strong> Tuesday 23 March 2027, from <strong>15:00</strong>.</li>
+      <li><strong>Check-out:</strong> Friday 26 March 2027, by <strong>11:00</strong>.</li>
+      <li><strong>Room type:</strong> <span class="nr">not recorded yet</span>.</li>
+      <li><strong>Plan:</strong> <span class="nr">not recorded yet</span> — breakfast only vs lift-pass plan still unknown.</li>
+      <li><strong>Price paid:</strong> <span class="nr">not recorded yet</span>.</li>
+      <li><strong>Confirmation number:</strong> <span class="nr">not recorded yet</span>.</li>
+    </ul>
+    <div class="callout" style="margin-bottom:0">
+      If the booked plan does not include lift tickets, lift tickets still need to be booked separately. That is listed under planned items.
+    </div>
+  </div>
+</section>
+
+<section id="planned">
+  <h2>PLANNED / NOT BOOKED</h2>
+  <p class="muted small" style="margin-top:-.35rem">Recommended working plan. None of these items are booked yet.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Still to decide or book</h3>
+    <ul class="clean small">
+      <li>Airport bus or JR from New Chitose to Tomamu on 23 March.</li>
+      <li>Rental car booking. Chosen plan: pick up at the Tomamu shop on Friday 26 March 2027 and return at New Chitose Airport on Tuesday 30 March 2027. One-way airport return still to confirm with Toyota Tomamu.</li>
+      <li>Asahikawa hotel for 26–30 March.</li>
+      <li>Lift tickets, or a lift-pass plan, if the Tower booking does not already include them.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">23 March · New Chitose to The Tower</h3>
+    <div class="tags">
+      <span class="tag warn">NOT BOOKED</span>
+      <span class="tag">Bus must be booked</span>
+      <span class="tag">Or JR</span>
+    </div>
+    <ul class="clean small">
+      <li>HX690 lands at New Chitose <strong>14:20</strong>. Go to Tomamu, Tower night 1. Check-in from 15:00.</li>
+      <li><strong>Direct winter bus:</strong> CTS domestic <strong>16:20</strong> → The Tower <strong>18:35</strong>. These times are the working plan; recheck the winter timetable before booking.</li>
+      <li>The bus <strong>must be booked</strong>. A departure with no booking at least 9 days ahead will not run, so book by <strong>14 March 2027</strong>.</li>
+      <li>Bus booking page: <a href="https://www.access-n.jp/rsv_e/sel-date.php?k_cd=2026G&amp;f=100A">https://www.access-n.jp/rsv_e/sel-date.php?k_cd=2026G&amp;f=100A</a></li>
+      <li>Fare: adult ¥6,000, child 3–11 ¥5,000. For this planning party that is <strong>¥22,000 for four, one way</strong>.</li>
+      <li><strong>JR alternative:</strong> train to JR Tomamu Station, then the free shuttle to The Tower (about 5 minutes, no reservation from the station).</li>
+      <li>The free shuttle is only from JR Tomamu Station to The Tower. There is <strong>no free shuttle from the airport</strong>.</li>
+    </ul>
+    <div class="callout bad" style="margin-bottom:0">
+      If the 16:20 bus is the choice, it has to be booked by 14 March 2027 or that departure may not run. HX690 is booked to land at CTS 14:20, which leaves time for immigration, bags, and the walk to the domestic bus.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Rental car · chosen plan · NOT BOOKED</h3>
+    <div class="tags">
+      <span class="tag warn">NOT BOOKED</span>
+      <span class="tag good">Plan chosen</span>
+      <span class="tag bad">One-way return still to confirm</span>
+    </div>
+    <ul class="clean small">
+      <li><strong>Chosen plan:</strong> rent the car at the Tomamu shop on Friday 26 March 2027 and return it at New Chitose Airport on Tuesday 30 March 2027. This is the chosen plan, not a completed booking.</li>
+      <li><strong>Planned pickup point:</strong> Toyota Rent a Car Tomamu, inside The Tower lobby. Hours 9:00–18:00. Phone 0167-58-1001.</li>
+      <li><strong>Planned return:</strong> New Chitose Airport on 30 March, before HX691 at 15:25. The one-way return at the airport is <strong>still to confirm with Toyota Tomamu (0167-58-1001)</strong>, because the published rules conflicted.</li>
+      <li>Toyota fee table lists Tomamu to Chitose/Tomakomai one-way at ¥28,600, but the Tomamu store page says one-way is within the area only. That published fee is not a quoted or paid rental price.</li>
+      <li>Planned use: drive to Asahikawa on 26 March via Furano and Biei, keep the car as the Asahikawa base, then drive to New Chitose on 30 March.</li>
+      <li>Child seats: one for the 4-year-old; junior seat for the 6-year-old depending on size.</li>
+      <li>Studless tyres expected in winter.</li>
+      <li><strong>Rental company confirmation:</strong> <span class="nr">not recorded yet</span>.</li>
+      <li><strong>Price:</strong> <span class="nr">not recorded yet</span>.</li>
+      <li><strong>Car class:</strong> <span class="nr">not recorded yet</span>.</li>
+    </ul>
+    <div class="callout" style="margin-bottom:0">
+      Call Toyota Tomamu on 0167-58-1001 and confirm that a 26 March Tomamu pickup can be returned at New Chitose Airport on 30 March before treating the one-way as settled. Do not treat this page as a rental confirmation.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Asahikawa hotel · 26–30 March · NOT BOOKED</h3>
+    <ul class="clean small">
+      <li>Four nights after Tower check-out on 26 March, through the morning of 30 March.</li>
+      <li>Hotel name, room type, plan, price, and confirmation: <span class="nr">not recorded yet</span>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="days">
+  <h2>Day by day <span class="tag warn" style="vertical-align:middle;font-weight:700">PLAN · only flights + Tower booked</span></h2>
+
+  <div class="card">
+    <div class="day-head"><span class="day-num">Tue 23 March</span><h3 class="day-title" style="margin:0">Fly in · New Chitose to Tomamu · Tower night 1</h3></div>
+    <div class="tags"><span class="tag good">Flights booked</span><span class="tag good">Tower booked</span><span class="tag warn">Transfer not booked</span></div>
+    <ul class="clean small">
+      <li><strong>HX690</strong> · Hong Kong Airlines · Economy Class, Value · HKG Terminal 2 <strong>08:30</strong> → CTS <strong>14:20</strong> · nonstop · 4h50m · A330-300 (33G).</li>
+      <li>Go to Tomamu. Direct winter bus from CTS domestic 16:20, The Tower 18:35, or JR plus the station shuttle. Transfer not booked.</li>
+      <li>The Tower check-in from 15:00. Night 1 of 3.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="day-head"><span class="day-num">Wed 24 March</span><h3 class="day-title" style="margin:0">Tomamu · ski lessons and snow play</h3></div>
+    <div class="tags"><span class="tag good">Stay at The Tower</span><span class="tag">No car needed</span></div>
+    <ul class="clean small">
+      <li>Ski lessons and snow play at Tomamu.</li>
+      <li>The Tower is connected indoors to the ski area via Adventure Base.</li>
+      <li>Lift tickets / lift-pass plan: <span class="nr">not recorded whether included</span>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="day-head"><span class="day-num">Thu 25 March</span><h3 class="day-title" style="margin:0">Tomamu · ski lessons and snow play</h3></div>
+    <div class="tags"><span class="tag good">Stay at The Tower</span><span class="tag">No car needed</span></div>
+    <ul class="clean small">
+      <li>Second full resort day: ski lessons and snow play at Tomamu.</li>
+      <li>Indoor link to the ski area via Adventure Base. No car needed.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="day-head"><span class="day-num">Fri 26 March</span><h3 class="day-title" style="margin:0">Check out · pick up car · drive to Asahikawa</h3></div>
+    <div class="tags"><span class="tag">Tower check-out 11:00</span><span class="tag warn">Car plan chosen, not booked</span><span class="tag warn">Asahikawa hotel not booked</span></div>
+    <ul class="clean small">
+      <li>Check out of The Tower by <strong>11:00</strong>.</li>
+      <li>Chosen plan: pick up the rental car at Toyota Rent a Car Tomamu, inside The Tower lobby (hours 9:00–18:00, phone 0167-58-1001). Car not booked yet. Confirmation, price, and car class not recorded.</li>
+      <li>Drive to Asahikawa via Furano and Biei. Use Route 38 and Ochiai. Avoid unpaved 幾寅峠.</li>
+      <li>Asahikawa hotel not booked.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="day-head"><span class="day-num">Sat 27 – Mon 29 March</span><h3 class="day-title" style="margin:0">Asahikawa base · Asahiyama Zoo on one day</h3></div>
+    <div class="tags"><span class="tag warn">Hotel not booked</span><span class="tag">旭山動物園</span></div>
+    <ul class="clean small">
+      <li>Asahikawa as the base for Saturday 27, Sunday 28, and Monday 29 March. Hotel not booked.</li>
+      <li>Asahiyama Zoo (旭山動物園) on one day. Winter hours <strong>10:30–15:30</strong>, open through <strong>7 April 2027</strong>.</li>
+      <li>Penguin walk may already be over by late March.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="day-head"><span class="day-num">Tue 30 March</span><h3 class="day-title" style="margin:0">Drive to New Chitose · return car · fly home</h3></div>
+    <div class="tags"><span class="tag good">HX691 booked</span><span class="tag">CTS 15:25</span><span class="tag warn">Car not booked</span><span class="tag bad">One-way return still to confirm</span></div>
+    <ul class="clean small">
+      <li>Drive Asahikawa to New Chitose, about <strong>2 hours 20 minutes</strong>.</li>
+      <li>Chosen plan: return the car at New Chitose Airport, then fly home on HX691. The airport one-way return is still to confirm with Toyota Tomamu (0167-58-1001). Car not booked.</li>
+      <li><strong>HX691</strong> · Hong Kong Airlines · Economy Class, Value · CTS <strong>15:25</strong> → HKG Terminal 1 <strong>20:10</strong> · nonstop · 5h45m · A320-200 (32S).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="transport">
+  <h2>Transport notes</h2>
+  <div class="card">
+    <ul class="clean small">
+      <li><strong>23 March, CTS → Tomamu:</strong> direct winter bus or JR. Bus booking required; book by 14 March 2027 if using the 16:20 departure. No free airport shuttle. Free shuttle only JR Tomamu Station → The Tower, about 5 minutes.</li>
+      <li><strong>24–25 March:</strong> no car needed at the resort. Tower connected indoors to the ski area via Adventure Base.</li>
+      <li><strong>26–30 March car plan:</strong> chosen, not booked. Pickup Friday 26 March at Toyota Rent a Car Tomamu in The Tower lobby; return Tuesday 30 March at New Chitose Airport. One-way airport return still to confirm with Toyota Tomamu (0167-58-1001), because the published rules conflicted.</li>
+      <li><strong>26 March drive:</strong> Tomamu → Asahikawa via Furano and Biei. Route 38 and Ochiai. Avoid unpaved 幾寅峠.</li>
+      <li><strong>30 March drive:</strong> Asahikawa → New Chitose, about 2 hours 20 minutes, then planned airport car return. HX691 departs CTS 15:25.</li>
+      <li><strong>Winter car:</strong> studless tyres expected. Child seat for the 4-year-old; junior seat for the 6-year-old depending on size.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="stay">
+  <h2>Stay</h2>
+  <div class="card">
+    <h3 style="margin-top:0">Tomamu The Tower · BOOKED · 23–26 March</h3>
+    <ul class="clean small">
+      <li>Hoshino Resorts · トマム ザ・タワー · 3 nights.</li>
+      <li>Check-in Tuesday 23 March from 15:00. Check-out Friday 26 March by 11:00.</li>
+      <li>Room type, plan (breakfast only vs lift-pass plan), price paid, confirmation: <span class="nr">not recorded yet</span>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Asahikawa · NOT BOOKED · 26–30 March</h3>
+    <ul class="clean small">
+      <li>Recommended after the resort. Hotel still to choose and book.</li>
+      <li>Needed for nights of 26, 27, 28, and 29 March, with departure on 30 March.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="checklist">
+  <h2>Booking log / checklist</h2>
+  <p class="check-meta">Status of the six items below. Ticks for still-open items are stored in this browser only (localStorage key <span class="mono">hokkaido-family-mar2027-checklist-v1</span>). A tick is a personal reminder, not proof of payment.</p>
+
+  <div class="card">
+    <table class="log-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Status</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Item"><strong>Flights</strong></td>
+          <td data-label="Status" class="status-booked">BOOKED</td>
+          <td data-label="Notes">HX690 23 March HKG T2 08:30 → CTS 14:20. HX691 30 March CTS 15:25 → HKG T1 20:10. Economy Class, Value. Passengers, booking reference, price: not recorded yet.</td>
+        </tr>
+        <tr>
+          <td data-label="Item"><strong>The Tower</strong></td>
+          <td data-label="Status" class="status-booked">BOOKED</td>
+          <td data-label="Notes">Tomamu The Tower, 3 nights, 23–26 March. Room type, plan, price, confirmation: not recorded yet.</td>
+        </tr>
+        <tr>
+          <td data-label="Item"><strong>Airport–Tomamu transfer</strong></td>
+          <td data-label="Status" class="status-open">NOT BOOKED</td>
+          <td data-label="Notes">Bus or JR on 23 March. If bus: book by 14 March 2027.</td>
+        </tr>
+        <tr>
+          <td data-label="Item"><strong>Rental car</strong></td>
+          <td data-label="Status" class="status-open">NOT BOOKED</td>
+          <td data-label="Notes">Chosen plan, not booked: Toyota Tomamu pickup 26 March, New Chitose Airport return 30 March. One-way return still to confirm with Toyota Tomamu (0167-58-1001). Confirmation, price, and car class not recorded.</td>
+        </tr>
+        <tr>
+          <td data-label="Item"><strong>Asahikawa hotel</strong></td>
+          <td data-label="Status" class="status-open">NOT BOOKED</td>
+          <td data-label="Notes">Needed for 26–30 March.</td>
+        </tr>
+        <tr>
+          <td data-label="Item"><strong>Lift tickets</strong></td>
+          <td data-label="Status" class="status-open">NOT BOOKED</td>
+          <td data-label="Notes">Book if the Tower plan does not already include a lift-pass. Plan itself not recorded yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Already booked</h3>
+    <ul class="checklist" id="check-done">
+      <li data-id="flights">
+        <input type="checkbox" id="c-flights" checked disabled>
+        <label for="c-flights"><strong>Flights</strong> · HX690 / HX691 · Hong Kong Airlines · 23–30 March 2027
+          <span class="when">BOOKED · HKG 08:30 → CTS 14:20 · CTS 15:25 → HKG 20:10 · Economy Class, Value · booking reference and price not recorded yet</span>
+        </label>
+      </li>
+      <li data-id="tower">
+        <input type="checkbox" id="c-tower" checked disabled>
+        <label for="c-tower"><strong>Tomamu The Tower</strong> · 3 nights · 23–26 March 2027
+          <span class="when">BOOKED · check-in from 15:00 · check-out 11:00 · room type, plan, and price not recorded yet</span>
+        </label>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Still to book</h3>
+    <ul class="checklist" id="check-todo">
+      <li data-id="transfer">
+        <input type="checkbox" id="c-transfer">
+        <label for="c-transfer"><strong>Airport–Tomamu transfer</strong> · 23 March · bus or JR
+          <span class="when">NOT BOOKED · bus 16:20 CTS domestic → 18:35 The Tower · book by 14 March 2027 if using the bus</span>
+        </label>
+      </li>
+      <li data-id="car">
+        <input type="checkbox" id="c-car">
+        <label for="c-car"><strong>Rental car</strong> · Tomamu pickup 26 March · New Chitose return 30 March
+          <span class="when">CHOSEN PLAN · NOT BOOKED · confirm one-way airport return with Toyota Tomamu 0167-58-1001 · confirmation, price, and car class not recorded</span>
+        </label>
+      </li>
+      <li data-id="asahikawa">
+        <input type="checkbox" id="c-asahikawa">
+        <label for="c-asahikawa"><strong>Asahikawa hotel</strong> · 26–30 March
+          <span class="when">NOT BOOKED · name, room, plan, and price not recorded yet</span>
+        </label>
+      </li>
+      <li data-id="lifts">
+        <input type="checkbox" id="c-lifts">
+        <label for="c-lifts"><strong>Lift tickets</strong> or lift-pass plan
+          <span class="when">NOT BOOKED unless already included in the Tower plan · plan not recorded yet</span>
+        </label>
+      </li>
+    </ul>
+    <div class="check-actions">
+      <button type="button" id="check-reset">Clear ticks on this device</button>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <h2>Notes</h2>
+  <div class="card small">
+    <ul class="clean">
+      <li>This page logs what has been booked and what is still planned. It is not a confirmation letter.</li>
+      <li>Details that were not provided are marked <span class="nr">not recorded yet</span>. Flight numbers and times are from the booked itinerary. Booking reference, prices paid, passenger names, Tower room type, plan, and price paid stay blank until supplied.</li>
+      <li>HX690 lands at New Chitose 14:20 on 23 March. HX691 leaves New Chitose 15:25 on 30 March. Those times are booked.</li>
+      <li>Chosen car plan: pickup at Toyota Rent a Car Tomamu on 26 March, return at New Chitose Airport on 30 March. The rental is not booked. One-way airport return still to confirm with Toyota Tomamu (0167-58-1001).</li>
+      <li>Bus, zoo, hotel, and car details can change. Recheck official pages before paying.</li>
+      <li>Public page: no passport numbers, IRD numbers, or other private identifiers.</li>
+    </ul>
+    <div class="callout" style="margin-top:.75rem;margin-bottom:0">
+      Next bookings in the recommended order: book the 23 March bus or JR against HX690 landing at 14:20 → confirm whether the Tower plan includes lifts → book the Asahikawa hotel → confirm the Tomamu-to-New Chitose one-way with Toyota Tomamu (0167-58-1001), then book the car for HX691 at 15:25.
+    </div>
+  </div>
+</section>
+
+<footer>
+  Billy Cheung family · Hokkaido · 23–30 March 2027 · 2 adults + 2 children aged 4 and 6 · HX690 / HX691 and The Tower booked · English trip log · single-file HTML · not a booking voucher · updated 23 December 2026
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var KEY = 'hokkaido-family-mar2027-checklist-v1';
+  var root = document.getElementById('check-todo');
+  if (!root) return;
+  var boxes = root.querySelectorAll('input[type="checkbox"]');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function syncLi(box) {
+    var li = box.closest('li');
+    if (li) li.classList.toggle('done', box.checked);
+  }
+  boxes.forEach(function (box) {
+    var id = box.id;
+    if (saved[id]) box.checked = true;
+    syncLi(box);
+    box.addEventListener('change', function () {
+      var state = {};
+      boxes.forEach(function (b) { state[b.id] = b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      syncLi(box);
+    });
+  });
+  var reset = document.getElementById('check-reset');
+  if (reset) reset.addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; syncLi(b); });
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  });
+})();
+</script>
+
+</body>
+</html>
